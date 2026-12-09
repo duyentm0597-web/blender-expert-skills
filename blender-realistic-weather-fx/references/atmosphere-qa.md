@@ -1,0 +1,6 @@
+# Atmosphere / QA
+- Sương mù dùng volume box giới hạn, density bắt đầu thấp và tăng theo chiều sâu cảnh, anisotropy tùy hiệu ứng. Không làm world đen hoặc che toàn bộ đối tượng. Ánh sáng HDRI hợp pháp hoặc procedural world fallback; dùng fill lạnh và đèn ấm nếu hợp cảnh mùa đông.
+- Camera: bảo toàn camera hiện hữu; cảnh mới ưu tiên bố cục có chiều sâu, nếu yêu cầu ảnh dọc dùng 1080x1920. DOF nhẹ, tránh che chi tiết. Preview 25–50%, Cycles 16–32 samples và denoise; final tăng theo noise thực tế. Không tự đổi GPU nếu chưa biết thiết bị hỗ trợ.
+- Kiểm thử: ghi `bpy.app.version`, kiểm tra camera, engine, scene lights/world, shader output, texture paths, bounds, hidden render flags, kích thước mét, overlap, normal, cache, danh sách collection, VRAM. Render frame thử trước và sau, kiểm tra từng hiệu ứng. Với animation, kiểm tra frame đầu/giữa/cuối, continuity, cache và motion blur.
+- Nếu render đen: xác minh active camera, ánh sáng, world, exposure, material outputs, clipping, hide_render, compositor, render layer. Không chỉnh hàng loạt khi chưa tìm nguyên nhân.
+- Bàn giao: file mới, script tái chạy an toàn, pack assets, nguồn và giấy phép, checklist đạt/chưa đạt. Mọi thông số là điểm bắt đầu, không phải bảo đảm vật lý.

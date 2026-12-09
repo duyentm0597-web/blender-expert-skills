@@ -1,0 +1,6 @@
+# Rain / Wetness
+- Mưa phải có ba lớp: hạt/vệt trong không gian, ảnh hưởng lên bề mặt, tương tác (splash/ripple/drip). Mật độ theo camera và không gian, không tạo màn trắng. Hướng rơi theo gió và trọng lực; vệt dài theo shutter/velocity; với ảnh tĩnh dùng mesh/curve nhỏ, animation dùng instance + time. Không phát sinh hàng nghìn object riêng.
+- Vật liệu đường ướt: giữ màu/normal PBR gốc, mix roughness theo wetness mask, darken albedo có kiểm soát, không biến cả mặt đường thành gương. Puddle tách theo chỗ trũng, có biên bất quy tắc, nước phản chiếu và ripple. Vật liệu kính mưa: giọt nhỏ và vệt dài theo trọng lực, lớp kính vẫn xuyên sáng.
+- Ripple: nhiều tâm ngẫu nhiên, vòng tròn lan dần, decay; mask trong vùng puddle/nước. Với mưa động, sinh theo thời gian và va chạm, tránh tất cả vòng cùng pha. Splash nhỏ ở mặt cứng, ít trên mái hút nước. Drips xuất hiện dưới mép mái/mép vật thể có nước gom, không rơi từ mọi mặt.
+- Cảnh đêm: đèn nền/đèn đường giúp thấy vệt mưa; cân bằng neon và exposure, thêm gợn phản xạ theo roughness. Cảnh trong nhà: occlusion hoặc collision tránh mưa xuyên mái; hạn chế volume theo vùng. Render preview trước tăng mật độ.
+- Preset định tính: drizzle thưa và ngắn, shower nhiều lớp và splash, storm gió xiên mạnh và ánh sáng tương phản, freezing rain có băng. Không coi preset là thông số khí tượng đã xác minh.
